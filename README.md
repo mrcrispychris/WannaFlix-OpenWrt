@@ -41,7 +41,7 @@ grep -E 'RELEASE|ARCH' /etc/openwrt_release
 | **Raspberry Pi 4** | `aarch64_cortex-a72` | Raspberry Pi 4, 400, Compute Module 4; MikroTik RB5009 |
 | **Raspberry Pi 5** | `aarch64_cortex-a76` | Raspberry Pi 5 |
 | **Older Qualcomm routers (32-bit)** | `arm_cortex-a7_neon-vfpv4` | GL.iNet B1300, S1300, AP1300, A1300, B2200; Linksys EA6350 v3, EA8300, MR8300; ASUS RT-AC58U; FRITZ!Box 4040, 7530. Check free storage first: many do not have enough. |
-| **Older ASUS, Netgear and Linksys routers (Broadcom)** | `arm_cortex-a9` | ASUS RT-AC88U, RT-AC3100, RT-AC68U, RT-AC56U, RT-AC87U, RT-N18U (RT-AC5300 and RT-AC3200 on 25.12 only); Netgear R7000, R8000, R7900, R6250, R6300 v2; Linksys EA9500, EA9200; D-Link DIR-885L, DIR-890L; Phicomm K3. New, and not yet tested on a real router. Must be running OpenWrt, not the original firmware or Merlin. |
+| **Older ASUS, Netgear and Linksys routers (Broadcom)** | `arm_cortex-a9` | ASUS RT-AC88U, RT-AC3100, RT-AC68U, RT-AC56U, RT-AC87U, RT-N18U (RT-AC5300 and RT-AC3200 on 25.12 only); Netgear R7000, R8000, R7900, R6250, R6300 v2; Linksys EA9500, EA9200; D-Link DIR-885L, DIR-890L; Phicomm K3. New and lightly tested: please report how it runs on yours. Must be running OpenWrt, not the original firmware or Merlin. |
 
 Download the matching file from the [Releases page](https://github.com/mrcrispychris/WannaFlix-OpenWrt/releases).
 
@@ -100,10 +100,11 @@ Your sign-in and settings are kept.
 
 To delete your sign-in and settings as well, run `rm -rf /etc/wannaflix` afterwards.
 
-## Problems installing
+## Problems installing or signing in
 
 | What you see | What to do |
 | --- | --- |
+| `can't download MMDB` when signing in | Your router can't reach GitHub. Install r7 or newer, which includes the missing file. |
 | `UNTRUSTED signature` | Add `--allow-untrusted`, as in the command above. |
 | `No space left on device` | Run `apk del wannaflix` (or `opkg remove wannaflix`), free up some storage, then install again. |
 | An error naming `kmod-nft-tproxy` or `kmod-nft-socket` | Your firmware can't download these two parts. This mostly happens with custom or snapshot builds. Ask whoever made the firmware to include them, or use a stable OpenWrt release. |
