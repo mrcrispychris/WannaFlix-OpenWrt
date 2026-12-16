@@ -40,7 +40,8 @@ grep -E 'RELEASE|ARCH' /etc/openwrt_release
 | **NanoPi, Radxa and other Rockchip boards** | `aarch64_generic` | NanoPi R2S, R2C, R3S, R4S, R5S, R5C, R6S, R6C; Radxa ROCK and E series; Orange Pi R1 Plus |
 | **Raspberry Pi 4** | `aarch64_cortex-a72` | Raspberry Pi 4, 400, Compute Module 4; MikroTik RB5009 |
 | **Raspberry Pi 5** | `aarch64_cortex-a76` | Raspberry Pi 5 |
-| **Older 32-bit ARM routers** | `arm_cortex-a7_neon-vfpv4` | GL.iNet B1300, S1300, AP1300, A1300, B2200; Linksys EA6350 v3, EA8300, MR8300; ASUS RT-AC58U; FRITZ!Box 4040, 7530. Check free storage first: many do not have enough. |
+| **Older Qualcomm routers (32-bit)** | `arm_cortex-a7_neon-vfpv4` | GL.iNet B1300, S1300, AP1300, A1300, B2200; Linksys EA6350 v3, EA8300, MR8300; ASUS RT-AC58U; FRITZ!Box 4040, 7530. Check free storage first: many do not have enough. |
+| **Older ASUS, Netgear and Linksys routers (Broadcom)** | `arm_cortex-a9` | ASUS RT-AC88U, RT-AC3100, RT-AC68U, RT-AC56U, RT-AC87U, RT-N18U (RT-AC5300 and RT-AC3200 on 25.12 only); Netgear R7000, R8000, R7900, R6250, R6300 v2; Linksys EA9500, EA9200; D-Link DIR-885L, DIR-890L; Phicomm K3. New, and not yet tested on a real router. Must be running OpenWrt, not the original firmware or Merlin. |
 
 Download the matching file from the [Releases page](https://github.com/mrcrispychris/WannaFlix-OpenWrt/releases).
 
