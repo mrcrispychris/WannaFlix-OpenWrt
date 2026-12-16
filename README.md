@@ -20,6 +20,33 @@ Sign in with your WannaFlix access token on the router's web page, pick a server
 
 > **This is only for routers running OpenWrt.** For Android, Windows, macOS or Linux, get the app from [WannaFlix Beta](https://github.com/mrcrispychris/WannaFlix-Beta/releases/latest). The `.apk` files here are OpenWrt packages, not Android apps.
 
+# 🛑 STOP: turn off PassWall and OpenClash first
+
+> [!CAUTION]
+> **WannaFlix will not work while PassWall, OpenClash or a similar app is running.**
+> They take over the same network traffic and ports as WannaFlix, so you may be unable to connect or lose internet completely.
+>
+> **安装前请先关闭 PassWall、OpenClash 等代理插件，然后重启路由器，否则 WannaFlix 无法使用，甚至会断网。**
+
+**Do this before you install:**
+
+1. Open PassWall, OpenClash, HomeProxy, Nikki, ShadowSocksR Plus+ or any similar app on your router's web page.
+2. Turn off its **main switch**, then click **Save & Apply**. You don't have to uninstall it.
+3. **Restart the router.**
+4. Check that nothing is left running. Paste this into the router's terminal (SSH):
+
+```sh
+C=$( (ps w; netstat -lnp 2>/dev/null) | grep -iE 'passwall|clash|mihomo|homeproxy|xray|sing-box|v2ray|ss-redir|ssr-redir|:(7895|1053) ' | grep -vE 'grep|wannaflixd')
+[ -n "$C" ] && echo "$C" && echo ">>> STOP: turn these off first" || echo ">>> OK: ready for WannaFlix"
+```
+
+- **`>>> OK: ready for WannaFlix`** means you can install.
+- **`>>> STOP`** means something is still running. The lines above it show what. Turn it off, restart the router and check again.
+
+Don't turn those apps back on while you use WannaFlix.
+
+---
+
 ## 1. Find your version and chip
 
 Connect to your router with `ssh root@192.168.1.1` (use your router's address if it is different) and run:
@@ -62,7 +89,8 @@ Download the matching file from the [Releases page](https://github.com/mrcrispyc
 
 ## 3. Install
 
-If you use OpenClash, PassWall, HomeProxy or a similar app, turn it off first. Two apps redirecting the same traffic will conflict.
+> [!CAUTION]
+> **Turned off PassWall and OpenClash?** If not, stop here and follow the red box at the top of this page first.
 
 1. On your computer, open a terminal in the folder with the downloaded file and copy it to the router:
 
@@ -100,10 +128,12 @@ Your sign-in and settings are kept.
 
 To delete your sign-in and settings as well, run `rm -rf /etc/wannaflix` afterwards.
 
-## Problems installing or signing in
+## Problems installing, signing in or connecting
 
 | What you see | What to do |
 | --- | --- |
+| `another proxy is running` | PassWall, OpenClash or a similar app is still on. The message names it. Turn it off, restart the router and try again. |
+| Nothing loads with the VPN on, not even local sites | Turn off PassWall and OpenClash as shown at the top of this page. If your router runs Docker, install r8 or newer. |
 | `can't download MMDB` when signing in | Your router can't reach GitHub. Install r7 or newer, which includes the missing file. |
 | `UNTRUSTED signature` | Add `--allow-untrusted`, as in the command above. |
 | `No space left on device` | Run `apk del wannaflix` (or `opkg remove wannaflix`), free up some storage, then install again. |
